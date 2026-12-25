@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Wanderlust Road - Travel Game</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
       background: #0f172a;
@@ -14,15 +14,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
-      overflow: hidden;
-      padding: 10px;
+      min-height: 100dvh;
+      padding: 8px;
+      overflow-x: hidden;
     }
     .game-wrapper {
       position: relative;
       width: 100%;
       max-width: 960px;
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 20px 50px rgba(0,0,0,0.6);
       border: 2px solid #334155;
@@ -37,98 +37,99 @@
     /* Top HUD */
     .hud {
       position: absolute;
-      top: 12px; left: 12px; right: 12px;
+      top: 8px; left: 8px; right: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
       pointer-events: none;
       z-index: 5;
     }
     .hud-group {
       display: flex;
-      gap: 10px;
+      gap: 6px;
       align-items: center;
       pointer-events: auto;
     }
     .badge {
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(6px);
-      padding: 6px 14px;
+      background: rgba(15, 23, 42, 0.82);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.78rem;
       font-weight: 600;
       border: 1px solid rgba(255,255,255,0.15);
     }
     .icon-btn {
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.9);
       color: #fff;
       border: 1px solid rgba(255,255,255,0.25);
-      padding: 6px 14px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      transition: 0.2s;
     }
-    .icon-btn:hover { background: #38bdf8; color: #0f172a; }
 
-    /* Menu / Customization Overlay */
+    /* Fixed Full-Screen Menu Overlay for Mobile */
     .overlay {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.92);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 10;
-      padding: 16px;
+      z-index: 100;
+      padding: 12px;
+      overflow-y: auto;
     }
     .panel {
       background: #1e293b;
       border: 1px solid #475569;
       border-radius: 16px;
-      padding: 24px;
+      padding: 18px;
       width: 100%;
-      max-width: 520px;
+      max-width: 440px;
+      max-height: 92dvh;
+      overflow-y: auto;
       text-align: center;
       box-shadow: 0 15px 35px rgba(0,0,0,0.5);
     }
     .panel h1 {
-      font-size: 1.9rem;
+      font-size: 1.5rem;
       color: #38bdf8;
       margin-bottom: 4px;
     }
     .panel p.sub {
       color: #94a3b8;
-      font-size: 0.92rem;
-      margin-bottom: 18px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
     }
     .section-title {
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       color: #cbd5e1;
-      margin: 12px 0 6px;
+      margin: 10px 0 6px;
       text-align: left;
     }
     .row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
     .choice-btn {
       flex: 1;
-      min-width: 85px;
-      padding: 8px 10px;
+      min-width: 75px;
+      padding: 10px 8px;
       border-radius: 10px;
       border: 2px solid #334155;
       background: #0f172a;
       color: #e2e8f0;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
     }
     .choice-btn.active {
       border-color: #38bdf8;
@@ -136,53 +137,60 @@
       color: #fff;
     }
     .swatch {
-      width: 30px; height: 30px;
+      width: 34px; height: 34px;
       border-radius: 50%;
       border: 2px solid #334155;
       cursor: pointer;
-      transition: transform 0.15s;
     }
     .swatch.active {
       border-color: #ffffff;
-      transform: scale(1.2);
+      transform: scale(1.15);
       box-shadow: 0 0 8px #38bdf8;
     }
     .start-btn {
-      margin-top: 20px;
+      margin-top: 16px;
       width: 100%;
-      padding: 12px;
+      padding: 14px;
       border: none;
       border-radius: 10px;
       background: linear-gradient(135deg, #38bdf8, #4ade80);
       color: #0f172a;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.15s;
     }
-    .start-btn:hover { transform: scale(1.02); }
 
-    /* Bottom Touch / Control Bar */
+    /* Mobile-friendly Bottom Controls */
     .controls-bar {
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
       align-items: center;
       width: 100%;
       max-width: 960px;
       margin-top: 10px;
-      gap: 10px;
-      font-size: 0.85rem;
-      color: #94a3b8;
+      gap: 8px;
     }
-    .touch-btns { display: flex; gap: 8px; }
+    .hint {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .touch-btns {
+      display: flex;
+      width: 100%;
+      gap: 8px;
+    }
     .touch-btns button {
+      flex: 1;
       background: #1e293b;
       color: #fff;
       border: 1px solid #475569;
-      padding: 8px 16px;
-      border-radius: 8px;
+      padding: 14px 8px;
+      border-radius: 10px;
+      font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .touch-btns button:active { background: #38bdf8; color: #0f172a; }
     .hidden { display: none !important; }
@@ -191,7 +199,6 @@
 <body>
 
   <div class="game-wrapper">
-    <!-- In-Game HUD -->
     <div class="hud">
       <div class="hud-group">
         <div class="badge" id="biomeBadge">🌿 Green Land</div>
@@ -199,79 +206,76 @@
         <div class="badge">⭐ <span id="coinEl">0</span></div>
       </div>
       <div class="hud-group">
-        <button class="icon-btn" id="musicToggleBtn">🔊 Music: ON</button>
-        <button class="icon-btn" id="garageBtn">🎨 Customize</button>
+        <button type="button" class="icon-btn" id="musicToggleBtn">🔊 ON</button>
+        <button type="button" class="icon-btn" id="garageBtn">🎨 Menu</button>
       </div>
     </div>
-
     <canvas id="gameCanvas" width="960" height="480"></canvas>
-
-    <!-- Start / Customize Menu -->
-    <div class="overlay" id="menuOverlay">
-      <div class="panel">
-        <h1>Wanderlust Road</h1>
-        <p class="sub">Travel through Green Land, Forest, Mountains, Lake & Beach</p>
-
-        <div class="section-title">Vehicle</div>
-        <div class="row" id="vehicleChoices">
-          <button class="choice-btn active" data-val="bike">🏍️ Bike</button>
-          <button class="choice-btn" data-val="car">🚗 Car</button>
-          <button class="choice-btn" data-val="caravan">🚐 Caravan</button>
-        </div>
-
-        <div class="section-title">Traveler (Body Customization)</div>
-        <div class="row" id="genderChoices">
-          <button class="choice-btn active" data-val="boy">👦 Boy</button>
-          <button class="choice-btn" data-val="girl">👧 Girl</button>
-        </div>
-
-        <div class="section-title">Outfit / Vehicle Accent Color</div>
-        <div class="row" id="outfitColors" style="justify-content:flex-start;">
-          <div class="swatch active" data-color="#ef4444" style="background:#ef4444"></div>
-          <div class="swatch" data-color="#38bdf8" style="background:#38bdf8"></div>
-          <div class="swatch" data-color="#22c55e" style="background:#22c55e"></div>
-          <div class="swatch" data-color="#f59e0b" style="background:#f59e0b"></div>
-          <div class="swatch" data-color="#a855f7" style="background:#a855f7"></div>
-          <div class="swatch" data-color="#ec4899" style="background:#ec4899"></div>
-        </div>
-
-        <div class="section-title">Hair Color</div>
-        <div class="row" id="hairColors" style="justify-content:flex-start;">
-          <div class="swatch active" data-color="#1e1b18" style="background:#1e1b18"></div>
-          <div class="swatch" data-color="#713f12" style="background:#713f12"></div>
-          <div class="swatch" data-color="#d97706" style="background:#d97706"></div>
-          <div class="swatch" data-color="#dc2626" style="background:#dc2626"></div>
-          <div class="swatch" data-color="#64748b" style="background:#64748b"></div>
-        </div>
-
-        <div class="section-title">Skin Tone</div>
-        <div class="row" id="skinColors" style="justify-content:flex-start;">
-          <div class="swatch active" data-color="#f6d5b8" style="background:#f6d5b8"></div>
-          <div class="swatch" data-color="#e0b088" style="background:#e0b088"></div>
-          <div class="swatch" data-color="#c68642" style="background:#c68642"></div>
-          <div class="swatch" data-color="#8d5524" style="background:#8d5524"></div>
-          <div class="swatch" data-color="#5c3317" style="background:#5c3317"></div>
-        </div>
-
-        <button class="start-btn" id="playBtn">Start Journey ▶</button>
-      </div>
-    </div>
   </div>
 
   <div class="controls-bar">
-    <div>Controls: <b>Space / ↑</b> Jump • <b>→</b> Speed Boost • <b>←</b> Brake</div>
     <div class="touch-btns">
-      <button id="btnBrake">◀ Slow</button>
-      <button id="btnBoost">▶ Boost</button>
-      <button id="btnJump">▲ Jump</button>
+      <button type="button" id="btnBrake">◀ Slow</button>
+      <button type="button" id="btnJump">▲ Jump</button>
+      <button type="button" id="btnBoost">▶ Boost</button>
+    </div>
+    <div class="hint">Keyboard: Space / ↑ Jump • → Boost • ← Slow</div>
+  </div>
+
+  <!-- Fixed Full-Screen Menu Overlay -->
+  <div class="overlay" id="menuOverlay">
+    <div class="panel">
+      <h1>Wanderlust Road</h1>
+      <p class="sub">Green Land, Forest, Mountains, Lake & Beach</p>
+
+      <div class="section-title">Vehicle</div>
+      <div class="row" id="vehicleChoices">
+        <button type="button" class="choice-btn active" data-val="bike">🏍️ Bike</button>
+        <button type="button" class="choice-btn" data-val="car">🚗 Car</button>
+        <button type="button" class="choice-btn" data-val="caravan">🚐 Caravan</button>
+      </div>
+
+      <div class="section-title">Traveler</div>
+      <div class="row" id="genderChoices">
+        <button type="button" class="choice-btn active" data-val="boy">👦 Boy</button>
+        <button type="button" class="choice-btn" data-val="girl">👧 Girl</button>
+      </div>
+
+      <div class="section-title">Outfit / Vehicle Color</div>
+      <div class="row" id="outfitColors">
+        <div class="swatch active" data-color="#ef4444" style="background:#ef4444"></div>
+        <div class="swatch" data-color="#38bdf8" style="background:#38bdf8"></div>
+        <div class="swatch" data-color="#22c55e" style="background:#22c55e"></div>
+        <div class="swatch" data-color="#f59e0b" style="background:#f59e0b"></div>
+        <div class="swatch" data-color="#a855f7" style="background:#a855f7"></div>
+        <div class="swatch" data-color="#ec4899" style="background:#ec4899"></div>
+      </div>
+
+      <div class="section-title">Hair Color</div>
+      <div class="row" id="hairColors">
+        <div class="swatch active" data-color="#1e1b18" style="background:#1e1b18"></div>
+        <div class="swatch" data-color="#713f12" style="background:#713f12"></div>
+        <div class="swatch" data-color="#d97706" style="background:#d97706"></div>
+        <div class="swatch" data-color="#dc2626" style="background:#dc2626"></div>
+        <div class="swatch" data-color="#64748b" style="background:#64748b"></div>
+      </div>
+
+      <div class="section-title">Skin Tone</div>
+      <div class="row" id="skinColors">
+        <div class="swatch active" data-color="#f6d5b8" style="background:#f6d5b8"></div>
+        <div class="swatch" data-color="#e0b088" style="background:#e0b088"></div>
+        <div class="swatch" data-color="#c68642" style="background:#c68642"></div>
+        <div class="swatch" data-color="#8d5524" style="background:#8d5524"></div>
+        <div class="swatch" data-color="#5c3317" style="background:#5c3317"></div>
+      </div>
+
+      <button type="button" class="start-btn" id="playBtn">Start Journey ▶</button>
     </div>
   </div>
 
   <script>
     const canvas = document.getElementById('gameCanvas');
     const ctx = canvas.getContext('2d');
-
-    // UI Elements
     const menuOverlay = document.getElementById('menuOverlay');
     const playBtn = document.getElementById('playBtn');
     const garageBtn = document.getElementById('garageBtn');
@@ -280,7 +284,6 @@
     const distEl = document.getElementById('distEl');
     const coinEl = document.getElementById('coinEl');
 
-    // Game Config / Customization State
     const config = {
       vehicle: 'bike',
       gender: 'boy',
@@ -290,7 +293,6 @@
       musicOn: true
     };
 
-    // Biomes
     const biomes = [
       { name: '🌿 Green Land', skyTop: '#38bdf8', skyBot: '#bae6fd', far: '#4ade80', mid: '#22c55e', ground: '#16a34a', road: '#334155', prop: 'bush' },
       { name: '🌲 Forest',     skyTop: '#0284c7', skyBot: '#7dd3fc', far: '#166534', mid: '#14532d', ground: '#15803d', road: '#292524', prop: 'pine' },
@@ -299,83 +301,62 @@
       { name: '🏖️ Beach',      skyTop: '#f59e0b', skyBot: '#fef08a', far: '#06b6d4', mid: '#22d3ee', ground: '#fde047', road: '#78716c', prop: 'palm' }
     ];
 
-    // Game Variables
-    let running = false;
-    let distance = 0;
-    let coins = 0;
-    let speed = 5;
-    let baseSpeed = 5;
-    let roadY = 395;
-    let playerY = roadY;
-    let vy = 0;
-    let gravity = 0.7;
-    let isJumping = false;
-    let wheelAngle = 0;
-    let items = [];
+    let running = false, distance = 0, coins = 0, speed = 5, baseSpeed = 5;
+    let roadY = 395, playerY = roadY, vy = 0, gravity = 0.7, isJumping = false, wheelAngle = 0;
+    let items = [], keys = {};
     let clouds = Array.from({ length: 6 }, (_, i) => ({ x: i * 180, y: 40 + (i % 3) * 35, s: 0.7 + (i % 2) * 0.4 }));
-    let keys = {};
 
-    // Procedural Web Audio Background Music (No external files required)
-    let audioCtx = null;
-    let musicInterval = null;
-    const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66]; // C major pentatonic
-    let noteIdx = 0;
+    let audioCtx = null, musicInterval = null, noteIdx = 0;
+    const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66];
 
     function startMusic() {
       if (!config.musicOn) return;
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       if (musicInterval) return;
-
       musicInterval = setInterval(() => {
         if (!config.musicOn || !running) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
         osc.type = 'triangle';
-        osc.frequency.value = notes[noteIdx % notes.length];
-        noteIdx++;
-
+        osc.frequency.value = notes[noteIdx++ % notes.length];
         gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
-
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.48);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.48);
       }, 420);
     }
 
     function playCoinSound() {
       if (!config.musicOn || !audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(880, audioCtx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.12);
       gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.16);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.16);
     }
 
     musicToggleBtn.addEventListener('click', () => {
       config.musicOn = !config.musicOn;
-      musicToggleBtn.textContent = config.musicOn ? '🔊 Music: ON' : '🔇 Music: OFF';
+      musicToggleBtn.textContent = config.musicOn ? '🔊 ON' : '🔇 OFF';
       if (config.musicOn && running) startMusic();
     });
 
-    // Customization Handlers
     function setupChoiceGroup(id, key) {
-      document.querySelectorAll(`#${id} .choice-btn`).forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll(`#${id} .choice-btn`).forEach(b => b.classList.remove('active'));
+      document.querySelectorAll(`#${id} .choice-btn`).forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll(`#${id} .choice-btn`).forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           config[key] = btn.dataset.val;
         });
       });
     }
     function setupSwatchGroup(id, key) {
-      document.querySelectorAll(`#${id} .swatch`).forEach(sw => { sw.addEventListener('click', () => { document.querySelectorAll(`#${id} .swatch`).forEach(s => s.classList.remove('active'));
+      document.querySelectorAll(`#${id} .swatch`).forEach(sw => {
+        sw.addEventListener('click', () => {
+          document.querySelectorAll(`#${id} .swatch`).forEach(s => s.classList.remove('active'));
           sw.classList.add('active');
           config[key] = sw.dataset.color;
         });
@@ -392,186 +373,96 @@
       running = true;
       startMusic();
     });
-
     garageBtn.addEventListener('click', () => {
       running = false;
       menuOverlay.classList.remove('hidden');
     });
 
-    // Controls
+    // Keyboard controls
     window.addEventListener('keydown', e => {
       if (['ArrowUp', 'ArrowRight', 'ArrowLeft', ' '].includes(e.key)) e.preventDefault();
       keys[e.key] = true;
-      if ((e.key === ' ' || e.key === 'ArrowUp') && !isJumping && running) {
-        vy = -14;
-        isJumping = true;
-      }
+      if ((e.key === ' ' || e.key === 'ArrowUp') && !isJumping && running) { vy = -14; isJumping = true; }
     });
     window.addEventListener('keyup', e => keys[e.key] = false);
 
-    // Touch buttons
+    // Touch controls (both touch & mouse safe)
     const btnJump = document.getElementById('btnJump');
     const btnBoost = document.getElementById('btnBoost');
     const btnBrake = document.getElementById('btnBrake');
-    btnJump.addEventListener('pointerdown', () => { if (!isJumping && running) { vy = -14; isJumping = true; } });
-    btnBoost.addEventListener('pointerdown', () => keys['ArrowRight'] = true);
-    btnBoost.addEventListener('pointerup', () => keys['ArrowRight'] = false);
-    btnBoost.addEventListener('pointerleave', () => keys['ArrowRight'] = false);
-    btnBrake.addEventListener('pointerdown', () => keys['ArrowLeft'] = true);
-    btnBrake.addEventListener('pointerup', () => keys['ArrowLeft'] = false);
-    btnBrake.addEventListener('pointerleave', () => keys['ArrowLeft'] = false);
 
-    // Drawing Helpers
+    btnJump.addEventListener('click', () => { if (!isJumping && running) { vy = -14; isJumping = true; } });
+    ['touchstart', 'mousedown'].forEach(ev => {
+      btnBoost.addEventListener(ev, e => { e.preventDefault(); keys['ArrowRight'] = true; });
+      btnBrake.addEventListener(ev, e => { e.preventDefault(); keys['ArrowLeft'] = true; });
+    });
+    ['touchend', 'touchcancel', 'mouseup', 'mouseleave'].forEach(ev => {
+      btnBoost.addEventListener(ev, () => keys['ArrowRight'] = false);
+      btnBrake.addEventListener(ev, () => keys['ArrowLeft'] = false);
+    });
+
     function drawCharacter(x, y, scale = 1) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.scale(scale, scale);
-
-      // Torso / Outfit
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
       ctx.fillStyle = config.outfit;
       if (config.gender === 'girl') {
-        ctx.beginPath();
-        ctx.moveTo(-8, -10);
-        ctx.lineTo(8, -10);
-        ctx.lineTo(12, 8);
-        ctx.lineTo(-12, 8);
-        ctx.closePath();
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-8, -10); ctx.lineTo(8, -10); ctx.lineTo(12, 8); ctx.lineTo(-12, 8); ctx.closePath(); ctx.fill();
       } else {
         ctx.fillRect(-8, -12, 16, 20);
       }
-
-      // Head
-      ctx.fillStyle = config.skin;
-      ctx.beginPath();
-      ctx.arc(0, -22, 10, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Hair
-      ctx.fillStyle = config.hair;
-      ctx.beginPath();
-      ctx.arc(0, -24, 10.5, Math.PI, Math.PI * 2);
-      ctx.fill();
-      if (config.gender === 'girl') {
-        // Ponytail / Long hair
-        ctx.beginPath();
-        ctx.ellipse(-9, -18, 5, 10, 0.25, 0, Math.PI * 2);
-        ctx.fill();
-      } else {
-        ctx.fillRect(-10, -27, 20, 4);
-      }
-
-      // Eye
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(4, -22, 1.5, 0, Math.PI * 2);
-      ctx.fill();
-
+      ctx.fillStyle = config.skin; ctx.beginPath(); ctx.arc(0, -22, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = config.hair; ctx.beginPath(); ctx.arc(0, -24, 10.5, Math.PI, Math.PI * 2); ctx.fill();
+      if (config.gender === 'girl') { ctx.beginPath(); ctx.ellipse(-9, -18, 5, 10, 0.25, 0, Math.PI * 2); ctx.fill(); }
+      else { ctx.fillRect(-10, -27, 20, 4); }
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(4, -22, 1.5, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     }
 
     function drawWheel(x, y, r) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(wheelAngle);
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#cbd5e1';
-      ctx.beginPath(); ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#64748b';
-      ctx.lineWidth = 2;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(wheelAngle);
+      ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(-r + 3, 0); ctx.lineTo(r - 3, 0); ctx.stroke();
       ctx.restore();
     }
 
     function drawVehicle(x, y) {
-      ctx.save();
-      ctx.translate(x, y);
-
+      ctx.save(); ctx.translate(x, y);
       if (config.vehicle === 'bike') {
         drawCharacter(-5, -36, 0.9);
-        // Bike frame
-        ctx.strokeStyle = config.outfit;
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(-26, -16); ctx.lineTo(-4, -30); ctx.lineTo(22, -30); ctx.lineTo(28, -16);
-        ctx.stroke();
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(-16, -24, 24, 9);
-        // Headlight
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(24, -33, 6, 5);
-        drawWheel(-26, -14, 14);
-        drawWheel(26, -14, 14);
+        ctx.strokeStyle = config.outfit; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(-26, -16); ctx.lineTo(-4, -30); ctx.lineTo(22, -30); ctx.lineTo(28, -16); ctx.stroke();
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(-16, -24, 24, 9);
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(24, -33, 6, 5);
+        drawWheel(-26, -14, 14); drawWheel(26, -14, 14);
       } else if (config.vehicle === 'car') {
-        // Car body
         ctx.fillStyle = config.outfit;
-        ctx.beginPath();
-        ctx.roundRect(-45, -36, 92, 24, 8);
-        ctx.fill();
-        // Roof
-        ctx.beginPath();
-        ctx.moveTo(-28, -36); ctx.lineTo(-14, -62); ctx.lineTo(22, -62); ctx.lineTo(36, -36);
-        ctx.closePath();
-        ctx.fill();
-        // Windows
+        ctx.beginPath(); ctx.roundRect(-45, -36, 92, 24, 8); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-28, -36); ctx.lineTo(-14, -62); ctx.lineTo(22, -62); ctx.lineTo(36, -36); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#bae6fd';
-        ctx.beginPath();
-        ctx.moveTo(-22, -38); ctx.lineTo(-11, -56); ctx.lineTo(18, -56); ctx.lineTo(28, -38);
-        ctx.closePath();
-        ctx.fill();
-        // Driver visible inside window
+        ctx.beginPath(); ctx.moveTo(-22, -38); ctx.lineTo(-11, -56); ctx.lineTo(18, -56); ctx.lineTo(28, -38); ctx.closePath(); ctx.fill();
         drawCharacter(2, -36, 0.62);
-        // Headlight
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(42, -30, 5, 7);
-        drawWheel(-26, -14, 14);
-        drawWheel(26, -14, 14);
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(42, -30, 5, 7);
+        drawWheel(-26, -14, 14); drawWheel(26, -14, 14);
       } else {
-        // Caravan / Camper Van
         ctx.fillStyle = '#f8fafc';
-        ctx.beginPath();
-        ctx.roundRect(-62, -72, 118, 60, 10);
-        ctx.fill();
-        // Accent stripe
-        ctx.fillStyle = config.outfit;
-        ctx.fillRect(-62, -34, 118, 12);
-        // Roof rack
-        ctx.strokeStyle = '#64748b';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(-50, -80, 55, 8);
-        // Rear window
-        ctx.fillStyle = '#bae6fd';
-        ctx.fillRect(-48, -60, 32, 20);
-        // Front window
-        ctx.fillRect(14, -60, 34, 24);
-        // Driver
+        ctx.beginPath(); ctx.roundRect(-62, -72, 118, 60, 10); ctx.fill();
+        ctx.fillStyle = config.outfit; ctx.fillRect(-62, -34, 118, 12);
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 3; ctx.strokeRect(-50, -80, 55, 8);
+        ctx.fillStyle = '#bae6fd'; ctx.fillRect(-48, -60, 32, 20); ctx.fillRect(14, -60, 34, 24);
         drawCharacter(28, -36, 0.65);
-        // Headlight
-        ctx.fillStyle = '#fef08a';
-        ctx.fillRect(52, -30, 5, 8);
-        drawWheel(-38, -14, 15);
-        drawWheel(32, -14, 15);
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(52, -30, 5, 8);
+        drawWheel(-38, -14, 15); drawWheel(32, -14, 15);
       }
-
       ctx.restore();
     }
 
     function drawBackground(b) {
-      // Sky
       const grad = ctx.createLinearGradient(0, 0, 0, roadY);
-      grad.addColorStop(0, b.skyTop);
-      grad.addColorStop(1, b.skyBot);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, b.skyTop); grad.addColorStop(1, b.skyBot);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Sun
-      ctx.fillStyle = '#fde047';
-      ctx.beginPath();
-      ctx.arc(820, 80, 36, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Clouds
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(820, 80, 36, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.8)';
       clouds.forEach(c => {
         ctx.beginPath();
@@ -581,26 +472,43 @@
         ctx.fill();
       });
 
-      // Far mountains / hills
       ctx.fillStyle = b.far;
       for (let i = -1; i < 6; i++) {
         const offset = -((distance * 0.4) % 240) + i * 240;
-        ctx.beginPath();
-        ctx.moveTo(offset, roadY);
-        ctx.lineTo(offset + 120, b.prop === 'peak' ? 140 : 240);
-        ctx.lineTo(offset + 240, roadY);
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(offset, roadY); ctx.lineTo(offset + 120, b.prop === 'peak' ? 140 : 240); ctx.lineTo(offset + 240, roadY); ctx.fill();
         if (b.prop === 'peak') {
           ctx.fillStyle = '#f8fafc';
-          ctx.beginPath();
-          ctx.moveTo(offset + 90, 178);
-          ctx.lineTo(offset + 120, 140);
-          ctx.lineTo(offset + 150, 178);
-          ctx.fill();
+          ctx.beginPath(); ctx.moveTo(offset + 90, 178); ctx.lineTo(offset + 120, 140); ctx.lineTo(offset + 150, 178); ctx.fill();
           ctx.fillStyle = b.far;
         }
       }
 
-      // Mid layer (lake water / ocean / hills)
       ctx.fillStyle = b.mid;
-   
+      if (b.prop === 'water' || b.prop === 'palm') {
+        ctx.fillRect(0, 300, canvas.width, roadY - 300);
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        for (let i = 0; i < 10; i++) ctx.fillRect(((i * 130) - (distance * 1.2) % 130), 315 + (i % 3) * 18, 45, 4);
+      } else {
+        ctx.beginPath(); ctx.moveTo(0, roadY);
+        for (let x = 0; x <= canvas.width; x += 60) ctx.lineTo(x, 310 + Math.sin((x + distance * 0.9) * 0.01) * 22);
+        ctx.lineTo(canvas.width, roadY); ctx.fill();
+      }
+
+      for (let i = 0; i < 8; i++) {
+        const px = ((i * 160) - (distance * 2.5) % 160);
+        if (b.prop === 'pine') {
+          ctx.fillStyle = '#78350f'; ctx.fillRect(px - 4, 340, 8, 32);
+          ctx.fillStyle = '#064e3b';
+          ctx.beginPath(); ctx.moveTo(px - 22, 345); ctx.lineTo(px, 280); ctx.lineTo(px + 22, 345); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(px - 18, 320); ctx.lineTo(px, 265); ctx.lineTo(px + 18, 320); ctx.fill();
+        } else if (b.prop === 'palm') {
+          ctx.fillStyle = '#92400e'; ctx.fillRect(px - 4, 305, 8, 65);
+          ctx.fillStyle = '#16a34a';
+          for (let a = -2; a <= 2; a++) { ctx.beginPath(); ctx.ellipse(px + a * 12, 305 + Math.abs(a) * 4, 18, 6, a * 0.35, 0, Math.PI * 2); ctx.fill(); }
+        } else if (b.prop === 'bush') {
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath(); ctx.arc(px, 362, 16, 0, Math.PI * 2); ctx.arc(px + 14, 366, 12, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      ctx.fillStyle = b.grou
