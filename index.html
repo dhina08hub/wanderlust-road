@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Wanderlust Simulator 3D</title>
+  <title>Life & Drive Simulator 3D</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -14,7 +14,7 @@
     }
     #gameCanvas { display: block; width: 100vw; height: 100dvh; }
 
-    /* Top Simulator HUD */
+    /* Top HUD */
     .hud {
       position: fixed; top: 8px; left: 8px; right: 8px;
       display: flex; justify-content: space-between; align-items: flex-start;
@@ -23,7 +23,7 @@
     .hud-col { display: flex; flex-direction: column; gap: 5px; pointer-events: auto; }
     .hud-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .pill {
-      background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px);
       padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
       border: 1px solid rgba(255,255,255,0.2); cursor: pointer;
     }
@@ -34,7 +34,7 @@
 
     /* Status Bars */
     .bars {
-      background: rgba(15, 23, 42, 0.78); padding: 6px 8px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.8); padding: 6px 8px; border-radius: 10px;
       border: 1px solid rgba(255,255,255,0.15); display: flex; flex-direction: column; gap: 4px;
       width: 155px;
     }
@@ -45,7 +45,7 @@
     /* Speedometer */
     .speedo {
       position: fixed; bottom: 145px; left: 22px;
-      background: rgba(15, 23, 42, 0.8); border: 2px solid #38bdf8;
+      background: rgba(15, 23, 42, 0.85); border: 2px solid #38bdf8;
       padding: 6px 12px; border-radius: 12px; text-align: center;
       font-size: 11px; font-weight: 700; z-index: 15;
     }
@@ -55,7 +55,7 @@
     .joy-base {
       position: fixed; bottom: 20px; left: 20px;
       width: 112px; height: 112px; border-radius: 50%;
-      background: rgba(15, 23, 42, 0.55); border: 2px solid rgba(56, 189, 248, 0.8);
+      background: rgba(15, 23, 42, 0.55); border: 2px solid rgba(56, 189, 248, 0.85);
       z-index: 20; touch-action: none; display: flex; align-items: center; justify-content: center;
     }
     .joy-knob {
@@ -90,12 +90,12 @@
     }
     .hide { display: none !important; }
 
-    /* Toast Notification */
+    /* Toast */
     .toast {
       position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
-      background: rgba(15,23,42,0.9); border: 1px solid #38bdf8;
+      background: rgba(15,23,42,0.92); border: 1px solid #38bdf8;
       padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700;
-      z-index: 30; pointer-events: none; transition: opacity 0.3s;
+      z-index: 30; pointer-events: none; white-space: nowrap;
     }
 
     /* Menu */
@@ -136,7 +136,7 @@
       <div class="hud-row">
         <span class="pill" id="biomeTxt">🌿 Green Land</span>
         <span class="pill" id="clockTxt" onclick="skipHour()">☀️ 09:00</span>
-        <span class="pill">⭐ <span id="coinTxt">50</span></span>
+        <span class="pill">💵 <span id="cashTxt">50</span></span>
       </div>
       <div class="bars">
         <div class="bar-row"><span>⛽</span><div class="bar-track"><div class="bar-fill" id="fuelBar" style="background:#f59e0b"></div></div></div>
@@ -158,23 +158,23 @@
   <!-- Analog Joystick -->
   <div class="joy-base" id="joyBase"><div class="joy-knob" id="joyKnob"></div></div>
 
-  <!-- Simulator Action Buttons -->
+  <!-- Touch Action Buttons -->
   <div class="actions">
-    <button type="button" class="act-btn fuel hide" id="fuelBtn" onclick="refuelVehicle()">⛽ Refuel (10⭐)</button>
+    <button type="button" class="act-btn fuel hide" id="fuelBtn" onclick="refuelVehicle()">⛽ Refuel (10💵)</button>
     <button type="button" class="act-btn door hide" id="doorBtn" onclick="toggleVehicle()">🚪 Enter</button>
     <button type="button" class="act-btn" id="runBtn" onclick="toggleRun()">🚶 Walk</button>
     <button type="button" class="act-btn" id="sitBtn" onclick="toggleSit()">🪑 Sit</button>
-    <button type="button" class="act-btn" onclick="eatFood()">🍔 Eat (5⭐)</button>
+    <button type="button" class="act-btn" onclick="eatFood()">🍔 Eat (5💵)</button>
     <button type="button" class="act-btn" onclick="doJump()">▲ Jump</button>
   </div>
 
   <!-- Customization Menu -->
   <div class="menu" id="menu">
     <div class="card">
-      <h1>Wanderlust Simulator 3D</h1>
-      <div class="sub">Fuel • Energy • Hunger • Campfire • Bike, Car & Caravan • 24h Sky</div>
+      <h1>Life & Drive Simulator 3D</h1>
+      <div class="sub">Walk • Run • Sit • Drive Bike, Car & Caravan • Missions • 24h Day/Night</div>
 
-      <div class="label">Traveler (Body Customization)</div>
+      <div class="label">Traveler</div>
       <div class="row" id="gRow">
         <button type="button" class="opt active" onclick="setGen('boy',this)">👦 Boy</button>
         <button type="button" class="opt" onclick="setGen('girl',this)">👧 Girl</button>
@@ -214,7 +214,7 @@
     const menu = document.getElementById('menu');
     const biomeTxt = document.getElementById('biomeTxt');
     const clockTxt = document.getElementById('clockTxt');
-    const coinTxt = document.getElementById('coinTxt');
+    const cashTxt = document.getElementById('cashTxt');
     const musicBtn = document.getElementById('musicBtn');
     const doorBtn = document.getElementById('doorBtn');
     const fuelBtn = document.getElementById('fuelBtn');
@@ -229,7 +229,7 @@
 
     let running = false, isRunningMode = false, isSitting = false;
     let activeVehicle = null, nearVehicle = null, nearFuel = false, nearCamp = false;
-    let coins = 50, energy = 100, hunger = 100, timeOfDay = 9.0;
+    let cash = 50, energy = 100, hunger = 100, timeOfDay = 9.0;
     let joyX = 0, joyY = 0, py = 0, vy = 0, jumping = false, walkAnim = 0;
 
     const biomes = [
@@ -244,7 +244,7 @@
       toastEl.textContent = msg;
       toastEl.classList.remove('hide');
       clearTimeout(toastEl._t);
-      toastEl._t = setTimeout(() => toastEl.classList.add('hide'), 2200);
+      toastEl._t = setTimeout(() => toastEl.classList.add('hide'), 2400);
     }
 
     function setGen(g, el) {
@@ -259,7 +259,10 @@
       el.classList.add('active');
       rebuildCharacter();
     }
-    function startGame() { menu.classList.add('hide'); running = true; startMusic(); }
+    function startGame() {
+      menu.classList.add('hide'); running = true; startMusic();
+      showToast('Walk to a vehicle door or glowing checkpoint!');
+    }
     function openMenu() { running = false; menu.classList.remove('hide'); }
     function toggleMusic() {
       cfg.music = !cfg.music;
@@ -280,18 +283,18 @@
       if (isSitting) showToast(nearCamp ? 'Resting by campfire (+Energy)' : 'Sitting & resting...');
     }
     function eatFood() {
-      if (coins < 5) { showToast('Need 5 ⭐ to eat!'); return; }
-      coins -= 5; hunger = Math.min(100, hunger + 35); energy = Math.min(100, energy + 15);
-      coinTxt.textContent = coins;
-      showToast('🍔 Yummy! Hunger & Energy restored');
+      if (cash < 5) { showToast('Need 5 💵 to eat!'); return; }
+      cash -= 5; hunger = Math.min(100, hunger + 35); energy = Math.min(100, energy + 15);
+      cashTxt.textContent = cash;
+      showToast('🍔 Ate meal! Hunger & Energy restored');
     }
     function refuelVehicle() {
       const target = activeVehicle || nearVehicle;
       if (!target) return;
-      if (coins < 10) { showToast('Need 10 ⭐ to refuel!'); return; }
-      coins -= 10; target.fuel = 100;
-      coinTxt.textContent = coins;
-      showToast('⛽ ' + target.label + ' tank is FULL!');
+      if (cash < 10) { showToast('Need 10 💵 to refuel!'); return; }
+      cash -= 10; target.fuel = 100;
+      cashTxt.textContent = cash;
+      showToast('⛽ ' + target.label + ' tank FULL!');
     }
     function doJump() {
       if (activeVehicle || jumping || !running) return;
@@ -377,9 +380,9 @@
     const scene = new THREE.Scene();
     const skyColor = new THREE.Color(0x7dd3fc);
     scene.background = skyColor;
-    scene.fog = new THREE.Fog(0x7dd3fc, 35, 130);
+    scene.fog = new THREE.Fog(0x7dd3fc, 35, 140);
 
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 250);
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 260);
     const ambient = new THREE.AmbientLight(0xffffff, 0.65); scene.add(ambient);
     const sunLight = new THREE.DirectionalLight(0xffffff, 0.9); sunLight.position.set(20, 40, 15); scene.add(sunLight);
 
@@ -388,33 +391,33 @@
     scene.add(sunMesh); scene.add(moonMesh);
 
     const groundMat = new THREE.MeshLambertMaterial({ color: biomes[0].ground });
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(360, 360), groundMat);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), groundMat);
     ground.rotation.x = -Math.PI / 2; scene.add(ground);
 
-    const road = new THREE.Mesh(new THREE.PlaneGeometry(12, 360), new THREE.MeshLambertMaterial({ color: 0x334155 }));
+    // Main Highway + Side Road
+    const roadMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
+    const road = new THREE.Mesh(new THREE.PlaneGeometry(12, 400), roadMat);
     road.rotation.x = -Math.PI / 2; road.position.y = 0.02; scene.add(road);
 
-    for (let z = -160; z <= 160; z += 12) {
+    for (let z = -180; z <= 180; z += 12) {
       const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 4), new THREE.MeshBasicMaterial({ color: 0xffffff }));
       dash.rotation.x = -Math.PI / 2; dash.position.set(0, 0.04, z); scene.add(dash);
     }
 
-    // Fuel Station & Campfire
+    // Fuel Station
     const fuelStation = new THREE.Group();
     const pump = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.2, 0.8), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
     pump.position.y = 1.1; fuelStation.add(pump);
     const canopy = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.3, 4.5), new THREE.MeshLambertMaterial({ color: 0xfacc15 }));
     canopy.position.y = 3.6; fuelStation.add(canopy);
-    fuelStation.position.set(8.5, 0, -18);
+    fuelStation.position.set(9, 0, -18);
     scene.add(fuelStation);
 
+    // Campfire
     const campFire = new THREE.Group();
     const logs = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.9, 0.25, 8), new THREE.MeshLambertMaterial({ color: 0x78350f }));
     logs.position.y = 0.12; campFire.add(logs);
     const flame = new THREE.Mesh(new THREE.ConeGeometry(0.45, 1.1, 8), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
     flame.position.y = 0.7; campFire.add(flame);
-    const fireLight = new THREE.PointLight(0xf97316, 2, 12);
-    fireLight.position.y = 1.2; campFire.add(fireLight);
-    campFire.position.set(-8.5, 0, -12);
-    scene.add(campFire);
-    
+    const fireLight = new THREE.PointLight(0xf97316, 2, 14);
+    fireLight.position.y =
